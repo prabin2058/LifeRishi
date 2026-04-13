@@ -1,18 +1,25 @@
-import { useState } from "react";
 import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useState } from "react";
 import {
-  SafeAreaView,
-  useSafeAreaInsets,
+    Pressable,
+    RefreshControl,
+    ScrollView,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
+import {
+    SafeAreaView,
+    useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import Svg, {
-  Defs,
-  G,
-  Path,
-  RadialGradient,
-  Rect,
-  Stop,
+    Defs,
+    G,
+    Path,
+    RadialGradient,
+    Rect,
+    Stop,
 } from "react-native-svg";
 import Footer from "../../src/components/Footer";
 
@@ -30,7 +37,15 @@ export default function HomeScreen() {
   const [chatMessage, setChatMessage] = useState("");
   const [selectedInsight, setSelectedInsight] = useState("Career");
   const [showBottomGradient, setShowBottomGradient] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const insightTabs = ["Career", "Finance", "Education", "Relationships"];
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 800);
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["left", "right"]}>
@@ -39,6 +54,14 @@ export default function HomeScreen() {
         <ScrollView
           className="flex-1"
           contentContainerStyle={{ paddingBottom: 170 }}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#FA7D23"
+              colors={["#FA7D23"]}
+            />
+          }
           scrollEventThrottle={16}
           onScroll={({ nativeEvent }) => {
             const { layoutMeasurement, contentOffset, contentSize } =
@@ -272,9 +295,9 @@ export default function HomeScreen() {
                   >
                     <Svg
                       pointerEvents="none"
-                      width={170}
-                      height={170}
-                      viewBox="0 0 170 170"
+                      width={160}
+                      height={160}
+                      viewBox="0 0 160 160"
                       style={{ position: "absolute" }}
                     >
                       <Defs>
@@ -283,7 +306,7 @@ export default function HomeScreen() {
                           cx="50%"
                           cy="50%"
                           r="50%"
-                          fx="50%"
+                          fx="48%"
                           fy="50%"
                         >
                           <Stop
@@ -311,9 +334,9 @@ export default function HomeScreen() {
                       <Rect
                         x="0"
                         y="0"
-                        width="170"
-                        height="170"
-                        rx="85"
+                        width="160"
+                        height="160"
+                        rx="70"
                         fill="url(#zodiacOuterGlow)"
                       />
                     </Svg>
@@ -432,7 +455,7 @@ export default function HomeScreen() {
                       lineHeight: 17,
                       letterSpacing: 0,
                       textAlign: "center",
-                      marginTop: -2,
+                      marginTop: -8,
                     }}
                   >
                     11:00 AM
@@ -688,7 +711,7 @@ export default function HomeScreen() {
                   fontSize: 12,
                   lineHeight: 19,
                   letterSpacing: 0,
-                  marginTop: 12,
+                  marginTop: 15,
                 }}
               >
                 Explore
@@ -713,7 +736,7 @@ export default function HomeScreen() {
                 }}
               ></TextInput>
 
-              <View className="h-12 w-12 items-center justify-center rounded-full bg-[#7be3d0]">
+              <View className=" mr-2 h-12 w-12 items-center justify-center rounded-full bg-[#7be3d0] ">
                 <Svg width={44} height={44} viewBox="0 0 44 44" fill="none">
                   <G opacity={0.5}>
                     <Rect width={44} height={44} rx={22} fill="#00BA95" />
@@ -860,7 +883,7 @@ export default function HomeScreen() {
                 sustainable and deeply aligned with your values & goals.
               </Text>
 
-              <View className="mt-5 flex-row items-center gap-2">
+              <View className="mt-4 flex-row items-center gap-2">
                 <Svg width={16} height={15} viewBox="0 0 16 15" fill="none">
                   <Path
                     d="M9.66667 13C10.6667 9.935 11.7717 8.82917 14.6667 8C11.7717 7.17083 10.6667 6.065 9.66667 3C8.66667 6.065 7.56167 7.17083 4.66667 8C7.56167 8.82917 8.66667 9.935 9.66667 13ZM3 5.5C3.5 3.96667 4.0525 3.41417 5.5 3C4.0525 2.58583 3.5 2.03333 3 0.5C2.5 2.03333 1.9475 2.58583 0.5 3C1.9475 3.41417 2.5 3.96667 3 5.5ZM4.25 13.8333C4.5 13.0667 4.77583 12.7908 5.5 12.5833C4.77583 12.3758 4.5 12.1 4.25 11.3333C4 12.1 3.72417 12.3758 3 12.5833C3.72417 12.7908 4 13.0667 4.25 13.8333Z"
@@ -888,7 +911,7 @@ export default function HomeScreen() {
                   fontFamily: "Outfit",
                   fontWeight: "400",
                   fontSize: 15,
-                  lineHeight: 24,
+                  lineHeight: 19,
                 }}
               >
                 Identify one core value and integrate it into your most
@@ -918,7 +941,7 @@ export default function HomeScreen() {
             className="self-center rounded-xl "
             style={{
               width: 361,
-              marginTop: 14,
+              marginTop: 42,
               marginLeft: 16,
               marginRight: 15,
               opacity: 1,
